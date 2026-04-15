@@ -55,9 +55,14 @@ impl HashedPostState {
             .map(|(address, account)| {
                 let hashed_address = KH::hash_key(address);
                 let hashed_account = account.info.as_ref().map(Into::into);
+                let storage_converted: Vec<(U256, U256)> = account
+                    .storage
+                    .iter()
+                    .map(|(slot, value)| ((*slot).into(), value.present_value.into()))
+                    .collect();
                 let hashed_storage = HashedStorage::from_plain_storage(
                     account.status,
-                    account.storage.iter().map(|(slot, value)| (slot, &value.present_value)),
+                    storage_converted.iter().map(|(slot, value)| (slot, value)),
                 );
 
                 (
@@ -81,9 +86,14 @@ impl HashedPostState {
             .map(|(address, account)| {
                 let hashed_address = KH::hash_key(address);
                 let hashed_account = account.info.as_ref().map(Into::into);
+                let storage_converted: Vec<(U256, U256)> = account
+                    .storage
+                    .iter()
+                    .map(|(slot, value)| ((*slot).into(), value.present_value.into()))
+                    .collect();
                 let hashed_storage = HashedStorage::from_plain_storage(
                     account.status,
-                    account.storage.iter().map(|(slot, value)| (slot, &value.present_value)),
+                    storage_converted.iter().map(|(slot, value)| (slot, value)),
                 );
 
                 (

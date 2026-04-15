@@ -105,7 +105,7 @@ where
             base_fee_per_gas: Some(evm_env.block_env.basefee()),
             number: evm_env.block_env.number().saturating_to(),
             gas_limit: evm_env.block_env.gas_limit(),
-            difficulty: evm_env.block_env.difficulty(),
+            difficulty: evm_env.block_env.difficulty().into(),
             gas_used: *gas_used,
             extra_data: ctx.extra_data,
             parent_beacon_block_root: ctx.parent_beacon_block_root,

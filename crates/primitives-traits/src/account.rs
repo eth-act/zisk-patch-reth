@@ -72,7 +72,7 @@ impl Account {
     /// Extracts the account information from a [`revm_state::Account`]
     pub fn from_revm_account(revm_account: &revm_state::Account) -> Self {
         Self {
-            balance: revm_account.info.balance,
+            balance: revm_account.info.balance.into(),
             nonce: revm_account.info.nonce,
             bytecode_hash: if revm_account.info.code_hash == revm_primitives::KECCAK_EMPTY {
                 None
@@ -220,7 +220,7 @@ impl From<&GenesisAccount> for Account {
 impl From<AccountInfo> for Account {
     fn from(revm_acc: AccountInfo) -> Self {
         Self {
-            balance: revm_acc.balance,
+            balance: revm_acc.balance.into(),
             nonce: revm_acc.nonce,
             bytecode_hash: (!revm_acc.is_empty_code_hash()).then_some(revm_acc.code_hash),
         }
@@ -230,7 +230,7 @@ impl From<AccountInfo> for Account {
 impl From<&AccountInfo> for Account {
     fn from(revm_acc: &AccountInfo) -> Self {
         Self {
-            balance: revm_acc.balance,
+            balance: revm_acc.balance.into(),
             nonce: revm_acc.nonce,
             bytecode_hash: (!revm_acc.is_empty_code_hash()).then_some(revm_acc.code_hash),
         }
@@ -240,7 +240,7 @@ impl From<&AccountInfo> for Account {
 impl From<Account> for AccountInfo {
     fn from(reth_acc: Account) -> Self {
         Self {
-            balance: reth_acc.balance,
+            balance: reth_acc.balance.into(),
             nonce: reth_acc.nonce,
             code_hash: reth_acc.bytecode_hash.unwrap_or(KECCAK_EMPTY),
             code: None,

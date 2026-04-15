@@ -112,7 +112,7 @@ impl<T> ExecutionOutcome<T> {
                     address,
                     original.map(Into::into),
                     present.map(Into::into),
-                    storage.into_iter().map(|(k, s)| (k.into(), s)).collect(),
+                    storage.into_iter().map(|(k, (s_old, s_new))| (k.into(), (s_old.into(), s_new.into()))).collect(),
                 )
             }),
             reverts.into_iter().map(|(_, reverts)| {
@@ -121,7 +121,7 @@ impl<T> ExecutionOutcome<T> {
                     (
                         address,
                         original.map(|i| i.map(Into::into)),
-                        storage.into_iter().map(|entry| (entry.key.into(), entry.value)),
+                        storage.into_iter().map(|entry| (entry.key.into(), entry.value.into())),
                     )
                 })
             }),
@@ -199,7 +199,7 @@ impl<T> ExecutionOutcome<T> {
     ///
     /// This means that depending on status we can potentially return `U256::ZERO`.
     pub fn storage(&self, address: &Address, storage_key: U256) -> Option<U256> {
-        self.bundle.account(address).and_then(|a| a.storage_slot(storage_key))
+        self.bundle.account(address).and_then(|a| a.storage_slot(storage_key.into())).map(Into::into)
     }
 
     /// Return bytecode if known.
@@ -385,7 +385,7 @@ impl<T> ExecutionOutcome<T> {
     /// balance.
     pub fn changed_accounts(&self) -> impl Iterator<Item = ChangedAccount> + '_ {
         self.accounts_iter().filter_map(|(addr, acc)| acc.map(|acc| (addr, acc))).map(
-            |(address, acc)| ChangedAccount { address, nonce: acc.nonce, balance: acc.balance },
+            |(address, acc)| ChangedAccount { address, nonce: acc.nonce, balance: acc.balance.into() },
         )
     }
 }

@@ -261,11 +261,11 @@ where
             });
 
         let block_env = BlockEnv {
-            number: U256::from(block_number),
+            number: U256::from(block_number).into(),
             beneficiary: payload.payload.fee_recipient(),
-            timestamp: U256::from(timestamp),
+            timestamp: U256::from(timestamp).into(),
             difficulty: if spec >= SpecId::MERGE {
-                U256::ZERO
+                U256::ZERO.into()
             } else {
                 payload.payload.as_v1().prev_randao.into()
             },
