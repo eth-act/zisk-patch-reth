@@ -15,7 +15,8 @@ use alloy_eips::{
 };
 use alloy_primitives::{ChainId, TxHash};
 use alloy_rlp::{BufMut, Decodable, Encodable, Result as RlpResult};
-use revm_primitives::{Address, Bytes, TxKind, B256, U256};
+use alloy_primitives::U256;
+use revm_primitives::{Address, Bytes, TxKind, B256};
 
 macro_rules! delegate {
     ($self:expr => $tx:ident.$method:ident($($arg:expr),*)) => {
